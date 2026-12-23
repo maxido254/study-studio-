@@ -62,9 +62,37 @@ function fillVoices() {
 }
 if (hasSpeech) { fillVoices(); speechSynthesis.onvoiceschanged = fillVoices; }
 
-function stopSpeech() { token++; if (hasSpeech) speechSynthesis.cancel(); }
+/* In the Android app the WebView has no speech engine, so use the phone's native one. */
+const nativeTTS = () => {
+  try {
+    return (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() &&
+      Capacitor.Plugins && Capacitor.Plugins.TextToSpeech) || null;
+  } catch (e) { return null; }
+};
+
+function stopSpeech() {
+  token++;
+  if (hasSpeech) speechSynthesis.cancel();
+  const n = nativeTTS();
+  if (n) { try { n.stop(); } catch (e) { /* nothing playing */ } }
+}
+
+async function speakNative(n, text, status, rateEl) {
+  stopSpeech();
+  const my = token;
+  const queue = (text.match(/[^.!?]+[.!?]*/g) || [text]).map(s => s.trim()).filter(Boolean);
+  for (let i = 0; i < queue.length; i++) {
+    if (my !== token) return;
+    status(`Reading sentence ${i + 1} of ${queue.length}`);
+    try { await n.speak({ text: queue[i], lang: 'en-US', rate: +rateEl.value, pitch: 1.0, volume: 1.0 }); }
+    catch (e) { status('Speech failed: ' + (e.message || e)); return; }
+  }
+  if (my === token) status('Finished.');
+}
 
 function speakText(text, status, rateEl, voiceEl) {
+  const n = nativeTTS();
+  if (n) { speakNative(n, text, status, rateEl); return; }
   if (!hasSpeech) { status('This browser has no speech support. Try Chrome, Edge or Safari.'); return; }
   stopSpeech();
   const my = token;
@@ -83,6 +111,7 @@ function speakText(text, status, rateEl, voiceEl) {
   })();
 }
 function togglePause(btn) {
+  if (nativeTTS()) { stopSpeech(); return; } /* the phone's engine cannot pause, so Pause stops */
   if (!hasSpeech) return;
   if (speechSynthesis.paused) { speechSynthesis.resume(); btn.textContent = 'Pause'; }
   else { speechSynthesis.pause(); btn.textContent = 'Resume'; }
@@ -320,3 +349,8 @@ $('#art').onclick = () => {
 updateProgress();
 renderList();
 renderLesson(0);
+
+/* Offline support when installed from the browser (not needed inside the Android app). */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !nativeTTS()) {
+  navigator.serviceWorker.register('sw.js').catch(() => { /* offline mode is optional */ });
+}

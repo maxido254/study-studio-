@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Study Studio</title>
+  <meta name="theme-color" content="#0b1020">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Study Studio</h1>
+    <h1><img class="logo" src="icon.svg" alt="" width="32" height="32"> Study Studio</h1>
     <nav id="tabs">
       <button data-tab="lessons" class="on">Lessons</button>
       <button data-tab="sound">Sound Lab</button>
@@ -84,6 +88,7 @@
   <footer>Python runs in your browser with <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>. Nothing you type is sent to a server.</footer>
 
   <script src="lessons.js"></script>
+  <script src="lessons-repos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

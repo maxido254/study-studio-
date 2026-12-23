@@ -1,50 +1,70 @@
+<p align="center"><img src="icon-512.png" alt="Study Studio logo" width="160"></p>
+
 # Study Studio
 
-A free study app that runs entirely in the browser. No server, no accounts, no API keys.
+Learn software development by doing: audio lessons, diagrams you can save as images, and Python practicals that run right in the page. It works in a browser and as an Android app (APK). No server, no accounts, no API keys.
 
-- **Audio:** every lesson can be read aloud, and the Sound Lab turns any text you type into speech and lets you generate tones, scales and sirens with a live waveform.
-- **Images:** every lesson has a diagram you can save as a PNG, and the Picture Lab lets you draw, make random art and save your picture.
-- **Practicals:** write real Python in the page, run it, and get checked against the expected output. Progress is saved in your browser.
+- **Audio:** every lesson can be read aloud. The Sound Lab turns any text into speech and plays tones with a live waveform.
+- **Images:** every lesson has a diagram you can save as a PNG. The Picture Lab lets you draw and save pictures.
+- **Practicals:** write real Python, run it, and get checked. Progress is saved on your device.
 
-## Put it on GitHub (free hosting with GitHub Pages)
+## Lessons
 
-1. Create a new repository on github.com, for example `study-studio`, set to **Public**.
-2. Upload all the files in this folder (`index.html`, `style.css`, `app.js`, `lessons.js`, `README.md`). Use **Add file > Upload files**, then commit.
-3. Open **Settings > Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, pick the `main` branch and the `/ (root)` folder, then save.
-4. After a minute your app is live at `https://YOUR-USERNAME.github.io/study-studio/`.
+| # | Lesson | Idea |
+|---|---|---|
+| 1-6 | Variables, decisions, loops, functions, lists and dictionaries, errors | Python foundations |
+| 7 | Installable web apps | manifest + service worker (`holy-bible`, `kenya-history`) |
+| 8 | Working offline | cache-first pattern |
+| 9 | Controllers and deadzones | input scaling (`maxidods4`) |
+| 10 | Signing requests with HMAC | security and secrets (`knight-music`) |
+| 11 | Streaming in packets | UDP and chunking (`phone-cast`) |
+| 12 | State machines | download manager (`comet-browser`) |
+| 13 | Releases and version numbers | GitHub Actions builds |
+| 14 | Fitting settings to the machine | decisions in a real product (`lean-droid`) |
+| 15 | Finding games and apps | grouping files (`PC-STATION-`, `phonepad`) |
 
-To try it on your own computer first, open `index.html` in Chrome or Edge. Python needs an internet connection the first time it loads (about 10 MB, then your browser keeps it).
+## Get the Android app (APK)
+
+1. Push to `main` (this repo already does that). The **Build Android APK** workflow runs by itself. You can also start it from the **Actions** tab with **Run workflow**.
+2. When it is green, open **Releases** and download `StudyStudio.apk` on your phone, then install it (allow installs from this source if asked). The same file is also under the run's **Artifacts**.
+
+The APK is a debug build: fine for installing on your own phone. For the Play Store you would add a signing key later.
+
+## Use it as a website (GitHub Pages)
+
+**Settings > Pages > Deploy from a branch > `main` > `/ (root)`**. Then open the page in Chrome and choose **Add to Home screen** or **Install app**. It also works offline after the first visit.
+
+To run it on your own computer: `python -m http.server 8000`, then open http://localhost:8000.
 
 ## Add your own lessons
 
-Open `lessons.js`, copy one lesson object inside `LESSONS`, and change it:
+Copy one lesson object in `lessons.js` or `lessons-repos.js` and change it:
 
 ```js
 {
   id: 'my-lesson',
-  title: '7. My topic',
+  title: '16. My topic',
   text: ['First paragraph (also read aloud).', 'Second paragraph.'],
   diagram: () => defs + box(30, 30, 120, 40, 'Hello'),
-  practical: {
-    task: 'What the student must do.',
-    starter: 'print("edit me")\n',
-    solution: 'print("done")\n',
-    expected: 'done'
-  }
+  practical: { task: 'What to do.', starter: 'print("edit me")\n', solution: 'print("done")\n', expected: 'done' }
 }
 ```
 
-A practical passes when the program's printed output matches `expected` exactly (extra spaces at the start or end are ignored).
+A practical passes when the printed output equals `expected` (spaces at the start or end are ignored).
 
-## Ideas for your next commits
+## Files
 
-- Add the rest of the CS101 notes as lessons (strings, files, modules).
-- Add a quiz section with multiple-choice questions.
-- Add a JavaScript practical type that runs code with `new Function`.
-- Record your own voice lessons as `.mp3` files and play them with an `<audio>` tag.
+| File | Purpose |
+|---|---|
+| `index.html`, `style.css`, `app.js` | the app |
+| `lessons.js`, `lessons-repos.js` | lesson content |
+| `manifest.webmanifest`, `sw.js` | installable and offline |
+| `icon.svg`, `icon-192.png`, `icon-512.png`, `assets/` | logo and Android icon layers |
+| `package.json`, `capacitor.config.json`, `scripts/` | Android wrapper (Capacitor) |
+| `.github/workflows/build-apk.yml` | builds the APK |
 
 ## Notes
 
-- Voices come from your device, so they sound different on Windows, Android, iPhone and Mac. Chrome, Edge and Safari support speech; Firefox has limited voices.
-- Python runs with [Pyodide](https://pyodide.org), loaded from a CDN.
-- You may use and change this project freely. Add a licence file (for example MIT) when you publish.
+- Speech uses your device's voices. In the Android app it uses the phone's own speech engine; Pause there stops the reading.
+- Python runs with [Pyodide](https://pyodide.org), downloaded from a CDN the first time (needs internet once).
+- Add a licence file (for example MIT) when you publish.
