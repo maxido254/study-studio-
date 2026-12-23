@@ -23,6 +23,18 @@ Learn software development by doing: audio lessons, diagrams you can save as ima
 | 14 | Fitting settings to the machine | decisions in a real product (`lean-droid`) |
 | 15 | Finding games and apps | grouping files (`PC-STATION-`, `phonepad`) |
 
+## Build real apps from scratch
+
+The `build-from-scratch/` folder has full step-by-step guides with complete code. GitHub compiles every project on each push, so the code is known to build.
+
+| Guide | Tool | You build |
+|---|---|---|
+| [1. Mini Browser](build-from-scratch/01-mini-browser.md) | Android Studio, Kotlin | A browser with downloads and a small ad blocker |
+| [2. Mini Player](build-from-scratch/02-mini-player.md) | Android Studio, Kotlin | An audio and video player |
+| [3. TrayPad](build-from-scratch/03-tray-pad.md) | Visual Studio, C# | A Windows tray app that reads a controller |
+
+Start with [the setup page](build-from-scratch/README.md). The finished projects are in `projects/`.
+
 ## Get the Android app (APK)
 
 1. Push to `main` (this repo already does that). The **Build Android APK** workflow runs by itself. You can also start it from the **Actions** tab with **Run workflow**.
@@ -61,7 +73,9 @@ A practical passes when the printed output equals `expected` (spaces at the star
 | `manifest.webmanifest`, `sw.js` | installable and offline |
 | `icon.svg`, `icon-192.png`, `icon-512.png`, `assets/` | logo and Android icon layers |
 | `package.json`, `capacitor.config.json`, `scripts/` | Android wrapper (Capacitor) |
-| `.github/workflows/build-apk.yml` | builds the APK |
+| `.github/workflows/build-apk.yml` | builds the Study Studio APK |
+| `projects/`, `build-from-scratch/` | the three example apps and their guides |
+| `.github/workflows/build-projects.yml` | builds the example apps |
 
 ## Notes
 
