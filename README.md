@@ -8,20 +8,17 @@ Learn software development by doing: audio lessons, diagrams you can save as ima
 - **Images:** every lesson has a diagram you can save as a PNG. The Picture Lab lets you draw and save pictures.
 - **Practicals:** write real Python, run it, and get checked. Progress is saved on your device.
 
-## Lessons
+## The course
 
-| # | Lesson | Idea |
-|---|---|---|
-| 1-6 | Variables, decisions, loops, functions, lists and dictionaries, errors | Python foundations |
-| 7 | Installable web apps | manifest + service worker (`holy-bible`, `kenya-history`) |
-| 8 | Working offline | cache-first pattern |
-| 9 | Controllers and deadzones | input scaling (`maxidods4`) |
-| 10 | Signing requests with HMAC | security and secrets (`knight-music`) |
-| 11 | Streaming in packets | UDP and chunking (`phone-cast`) |
-| 12 | State machines | download manager (`comet-browser`) |
-| 13 | Releases and version numbers | GitHub Actions builds |
-| 14 | Fitting settings to the machine | decisions in a real product (`lean-droid`) |
-| 15 | Finding games and apps | grouping files (`PC-STATION-`, `phonepad`) |
+| Part | What you do |
+|---|---|
+| Unit 1: Python foundations (lessons 1-9) | variables, decisions, loops, functions, lists and dictionaries, strings, files and JSON, errors, modules and testing |
+| Unit 2: How real apps work (lessons 10-18) | installable web apps, offline caching, controller deadzones, request signing, streaming packets, state machines, versions, presets, file grouping |
+| Unit 3: Build real apps | step-by-step Android Studio and Visual Studio guides, with step tracking and copy buttons |
+| Review | quiz questions return after 1, 3, 7, 14 and 30 days |
+| Final exam | 25 random questions, pass mark 70%, saves a certificate image (a self-study record, not an accredited qualification) |
+
+Each lesson has audio, a diagram, a Python practical with hints, a 4-question quiz and space for notes. A lesson is complete when both the practical and the quiz are passed. The home screen shows progress, XP, level and day streak, and can back up and restore your progress.
 
 ## Build real apps from scratch
 
@@ -40,7 +37,7 @@ Start with [the setup page](build-from-scratch/README.md). The finished projects
 1. Push to `main` (this repo already does that). The **Build Android APK** workflow runs by itself. You can also start it from the **Actions** tab with **Run workflow**.
 2. When it is green, open **Releases** and download `StudyStudio.apk` on your phone, then install it (allow installs from this source if asked). The same file is also under the run's **Artifacts**.
 
-The APK is a debug build: fine for installing on your own phone. For the Play Store you would add a signing key later.
+The APK is a debug build: fine for installing on your own phone. Each build is signed with a new temporary key, so to update, make a backup on the Home screen, uninstall the old app, then install the new one. For the Play Store you would add a signing key later.
 
 ## Use it as a website (GitHub Pages)
 
@@ -50,7 +47,7 @@ To run it on your own computer: `python -m http.server 8000`, then open http://l
 
 ## Add your own lessons
 
-Copy one lesson object in `lessons.js` or `lessons-repos.js` and change it:
+Copy one lesson object in `lessons.js` or `lessons-repos.js` and change it, then add its id to a unit in `course.js` (and optionally quiz questions and hints):
 
 ```js
 {
@@ -69,7 +66,9 @@ A practical passes when the printed output equals `expected` (spaces at the star
 | File | Purpose |
 |---|---|
 | `index.html`, `style.css`, `app.js` | the app |
-| `lessons.js`, `lessons-repos.js` | lesson content |
+| `lessons.js`, `lessons-repos.js`, `course.js` | lessons, quizzes, hints |
+| `features.js` | home, quizzes, review, exam, backup |
+| `guides-data.js`, `mdrender.js` | the guides inside the app |
 | `manifest.webmanifest`, `sw.js` | installable and offline |
 | `icon.svg`, `icon-192.png`, `icon-512.png`, `assets/` | logo and Android icon layers |
 | `package.json`, `capacitor.config.json`, `scripts/` | Android wrapper (Capacitor) |

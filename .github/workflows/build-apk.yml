@@ -21,7 +21,7 @@ jobs:
       - name: Copy the website into www/
         run: |
           mkdir -p www
-          cp index.html style.css app.js lessons.js lessons-repos.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png www/
+          cp index.html style.css app.js lessons.js lessons-repos.js guides-data.js mdrender.js course.js features.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png www/
       - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && ./gradlew assembleDebug

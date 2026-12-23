@@ -156,7 +156,7 @@ LESSONS.push(
     title: '14. Fitting settings to the machine (lean-droid)',
     text: [
       "LeanDroid runs Android games on a Windows PC, and its description says it offers presets sized to your PC. A weak laptop and a gaming desktop need different settings.",
-      "The program reads facts about the machine, like memory and processor cores, and then decides. This is the if, elif, else idea from lesson two, used in a real product.",
+      "The program reads facts about the machine, like memory and processor cores, and then decides. This is the if, elif, else idea from the decisions lesson, used in a real product.",
       "Your LeanDroid code is written in Go. The logic is the same in any language, so learn the idea once and you can write it in Go, Kotlin, C sharp or Python."
     ],
     diagram: () => defs +

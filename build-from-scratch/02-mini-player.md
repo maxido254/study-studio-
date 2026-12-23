@@ -332,7 +332,7 @@ class MainActivity : AppCompatActivity() {
 ### Walk through it
 
 - **`registerForActivityResult(OpenDocument())`** is the modern way to ask Android for something, here "let the user pick a file". It calls our code with the chosen `Uri` (an address that can point to a file, a link or a content provider).
-- **`takePersistableUriPermission`** asks Android to let us keep reading that file after the app restarts. We wrap it in `try` and `catch` because some sources refuse. This is the error handling you practised in lesson 6.
+- **`takePersistableUriPermission`** asks Android to let us keep reading that file after the app restarts. We wrap it in `try` and `catch` because some sources refuse. This is the error handling you practised in the errors lesson.
 - **The life cycle:** we create the player in `onStart` and release it in `onStop`. A player holds the phone's decoder hardware, so it must be given back whenever the screen is not visible. Forgetting `release()` is the classic bug in media apps.
 - **`PlaybackParameters(speed)`** changes the speed. The speed button cycles through a list with `(speedIndex + 1) % speeds.size`, the same remainder trick you used for even numbers.
 - **`MediaItem.fromUri`** wraps an address so the player can load it, and `prepare()` starts loading. Setting `playWhenReady = true` starts playback as soon as it is ready.

@@ -354,3 +354,80 @@ renderLesson(0);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !nativeTTS()) {
   navigator.serviceWorker.register('sw.js').catch(() => { /* offline mode is optional */ });
 }
+
+/* ---------- Build Apps tab: the step-by-step guides ---------- */
+let stepsDone = {};
+try { stepsDone = JSON.parse(localStorage.getItem('studio-steps') || '{}'); } catch (e) { stepsDone = {}; }
+function saveSteps() { try { localStorage.setItem('studio-steps', JSON.stringify(stepsDone)); } catch (e) { /* storage blocked */ } }
+function stepCount(g) { return (g.md.match(/^## Step \d+/gm) || []).length; }
+function stepsDoneCount(g) { return Object.keys(stepsDone).filter(k => k.startsWith(g.id + '#') && stepsDone[k]).length; }
+
+let curGuide = 0;
+function renderGuideList() {
+  const list = $('#glist');
+  list.innerHTML = '';
+  GUIDES.forEach((g, i) => {
+    const b = document.createElement('button');
+    const n = stepCount(g);
+    b.innerHTML = `${mdInline(g.title)}${n ? `<small>${stepsDoneCount(g)} of ${n} steps done</small>` : ''}`;
+    if (i === curGuide) b.classList.add('on');
+    b.addEventListener('click', () => renderGuide(i));
+    list.appendChild(b);
+  });
+}
+
+function renderGuide(i) {
+  curGuide = i; stopSpeech(); renderGuideList();
+  const g = GUIDES[i], el = $('#guide');
+  const html = mdToHtml(g.md, (n, text) => {
+    const key = `${g.id}#${n}`;
+    return `<label><input type="checkbox" data-step="${key}"${stepsDone[key] ? ' checked' : ''}> <span>${mdInline(text)}</span></label>`;
+  });
+  el.innerHTML = `
+    <h2 style="margin-top:0">${mdInline(g.title)}</h2>
+    <div class="audiobar">
+      <button id="gPlay">Listen to this guide</button>
+      <button id="gStop" class="ghost">Stop</button>
+      <label>Voice <select id="gVoice" class="voice"></select></label>
+      <label>Speed <input id="gRate" type="range" min="0.6" max="1.6" step="0.1" value="1"></label>
+      <span id="gStatus" class="muted"></span>
+    </div>
+    <p class="muted">Code is skipped when reading aloud. Tap Copy on any code block, then paste it into your project.</p>
+    ${html}`;
+  el.querySelectorAll('.stepHead').forEach(h => {
+    h.classList.toggle('done', h.querySelector('input').checked);
+  });
+  fillVoices();
+  const status = t => { $('#gStatus').textContent = t; };
+  $('#gPlay').onclick = () => speakText(g.title + '. ' + mdToSpeech(g.md), status, $('#gRate'), $('#gVoice'));
+  $('#gStop').onclick = () => { stopSpeech(); status('Stopped.'); };
+  el.scrollTop = 0; window.scrollTo(0, 0);
+}
+
+$('#guide').addEventListener('click', e => {
+  const copy = e.target.closest('button.copy');
+  if (copy) {
+    const text = copy.closest('.codeblock').querySelector('code').textContent;
+    const done = () => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => { copy.textContent = 'Press and hold to copy'; });
+    else { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (x) { /* ignore */ } t.remove(); }
+    return;
+  }
+  const link = e.target.closest('a[data-guide]');
+  if (link) {
+    e.preventDefault();
+    const idx = GUIDES.findIndex(g => g.id === link.dataset.guide);
+    if (idx >= 0) renderGuide(idx);
+  }
+});
+$('#guide').addEventListener('change', e => {
+  const box = e.target.closest('input[data-step]');
+  if (!box) return;
+  stepsDone[box.dataset.step] = box.checked;
+  saveSteps();
+  box.closest('.stepHead').classList.toggle('done', box.checked);
+  renderGuideList();
+});
+renderGuideList();
+renderGuide(0);
+document.querySelector('#tabs [data-tab="lessons"]').addEventListener('click', () => { stopSpeech(); });

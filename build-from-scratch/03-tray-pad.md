@@ -127,7 +127,7 @@ public class Config
 
 ### Deadzone.cs: the maths
 
-This is the Python function from lesson 9, now in C#. A raw stick value runs from -32768 to 32767. We divide by 32768 to get -1 to 1, ignore small movements, and rescale the rest so a full push still reaches 1.
+This is the Python function from the deadzone lesson, now in C#. A raw stick value runs from -32768 to 32767. We divide by 32768 to get -1 to 1, ignore small movements, and rescale the rest so a full push still reaches 1.
 
 **File: `Deadzone.cs`**
 
