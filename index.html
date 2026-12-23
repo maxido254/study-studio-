@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Study Studio</h1>
+    <nav id="tabs">
+      <button data-tab="lessons" class="on">Lessons</button>
+      <button data-tab="sound">Sound Lab</button>
+      <button data-tab="picture">Picture Lab</button>
+    </nav>
+    <span id="progress"></span>
+  </header>
+
+  <main>
+    <!-- LESSONS -->
+    <section id="tab-lessons" class="tab on">
+      <aside id="list"></aside>
+      <article id="lesson"></article>
+    </section>
+
+    <!-- SOUND LAB -->
+    <section id="tab-sound" class="tab">
+      <div class="panel">
+        <h2>Text to speech</h2>
+        <p class="muted">Type anything and hear it spoken. Uses your browser's built-in voices, so it works offline and needs no account.</p>
+        <textarea id="ttsText" rows="4">Welcome to the sound lab. Type your own words here and press speak.</textarea>
+        <div class="row">
+          <button id="ttsSpeak">Speak</button>
+          <button id="ttsPause" class="ghost">Pause</button>
+          <button id="ttsStop" class="ghost">Stop</button>
+        </div>
+        <div class="row">
+          <label>Voice <select id="voice" class="voice"></select></label>
+          <label>Speed <input id="rate" type="range" min="0.6" max="1.6" step="0.1" value="1"></label>
+        </div>
+        <p id="ttsStatus" class="muted"></p>
+      </div>
+
+      <div class="panel">
+        <h2>Tone generator</h2>
+        <p class="muted">Sound is a wave. Change the pitch (frequency) and the shape of the wave and watch and hear what happens.</p>
+        <canvas id="scope" width="600" height="140"></canvas>
+        <div class="row">
+          <label>Wave
+            <select id="wave">
+              <option>sine</option><option>square</option><option>sawtooth</option><option>triangle</option>
+            </select>
+          </label>
+          <label>Frequency <input id="freq" type="range" min="100" max="1200" value="440"> <output id="freqOut">440 Hz</output></label>
+          <label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.2"></label>
+        </div>
+        <div class="row">
+          <button id="toneStart">Play tone</button>
+          <button id="toneStop" class="ghost">Stop</button>
+          <button id="scale" class="ghost">Play a scale</button>
+          <button id="siren" class="ghost">Siren</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PICTURE LAB -->
+    <section id="tab-picture" class="tab">
+      <div class="panel">
+        <h2>Picture lab</h2>
+        <p class="muted">Draw with your mouse or finger, make random art, then save your picture as a PNG.</p>
+        <canvas id="paint" width="720" height="360"></canvas>
+        <div class="row">
+          <label>Colour <input id="color" type="color" value="#3b5bdb"></label>
+          <label>Brush <input id="size" type="range" min="1" max="30" value="6"></label>
+          <button id="art">Random art</button>
+          <button id="clear" class="ghost">Clear</button>
+          <button id="savePng">Save as PNG</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Python runs in your browser with <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>. Nothing you type is sent to a server.</footer>
+
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
