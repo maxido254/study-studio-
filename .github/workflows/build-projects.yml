@@ -1,0 +1,42 @@
+name: Build example projects
+on:
+  push:
+    paths:
+      - "projects/**"
+      - ".github/workflows/build-projects.yml"
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [mini-browser, mini-player]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - name: Build debug APK
+        run: cd projects/${{ matrix.project }} && gradle assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.project }}-apk
+          path: projects/${{ matrix.project }}/app/build/outputs/apk/debug/*.apk
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish TrayPad
+        run: dotnet publish projects/tray-pad/TrayPad.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tray-pad-exe
+          path: out/TrayPad.exe
