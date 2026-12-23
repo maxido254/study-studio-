@@ -173,7 +173,7 @@ function renderLesson(i) {
   el.innerHTML = `
     <h2>${l.title}</h2>
     <div class="audiobar">
-      <button id="lPlay">Listen to this lesson</button>
+      <button id="lPlay">Listen</button>
       <button id="lPause" class="ghost">Pause</button>
       <button id="lStop" class="ghost">Stop</button>
       <label>Voice <select id="lVoice" class="voice"></select></label>

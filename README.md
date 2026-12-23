@@ -18,7 +18,7 @@ Learn software development by doing: audio lessons, diagrams you can save as ima
 | Review | quiz questions return after 1, 3, 7, 14 and 30 days |
 | Final exam | 25 random questions, pass mark 70%, saves a certificate image (a self-study record, not an accredited qualification) |
 
-Each lesson has audio, a diagram, a Python practical with hints, a 4-question quiz and space for notes. A lesson is complete when both the practical and the quiz are passed. The home screen shows progress, XP, level and day streak, and can back up and restore your progress.
+Each lesson has audio, a diagram, a Python practical with hints, a 4-question quiz and space for notes. A lesson is complete when both the practical and the quiz are passed. The Course screen shows your next lesson, progress, level and day streak, lets you search lessons, and can back up and restore your progress.
 
 ## Build real apps from scratch
 
@@ -37,7 +37,7 @@ Start with [the setup page](build-from-scratch/README.md). The finished projects
 1. Push to `main` (this repo already does that). The **Build Android APK** workflow runs by itself. You can also start it from the **Actions** tab with **Run workflow**.
 2. When it is green, open **Releases** and download `StudyStudio.apk` on your phone, then install it (allow installs from this source if asked). The same file is also under the run's **Artifacts**.
 
-The APK is a debug build: fine for installing on your own phone. Each build is signed with a new temporary key, so to update, make a backup on the Home screen, uninstall the old app, then install the new one. For the Play Store you would add a signing key later.
+The APK is a debug build: fine for installing on your own phone. Each build is signed with a new temporary key, so to update, make a backup on the Course screen, uninstall the old app, then install the new one. For the Play Store you would add a signing key later.
 
 ## Use it as a website (GitHub Pages)
 

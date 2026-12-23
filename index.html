@@ -10,16 +10,16 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-view="home">
   <header>
     <h1><img class="logo" src="icon.svg" alt="" width="32" height="32"> Study Studio</h1>
     <nav id="tabs">
-      <button data-tab="home" class="on">Home</button>
-      <button data-tab="lessons">Lessons</button>
-      <button data-tab="build">Build Apps</button>
-      <button data-tab="review">Review</button>
-      <button data-tab="sound">Sound Lab</button>
-      <button data-tab="picture">Picture Lab</button>
+      <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-11 6"/></svg>Course</button>
+      <button data-tab="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>Build</button>
+      <button data-tab="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>Review</button>
+      <button data-tab="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg>Labs</button>
+      <button data-tab="lessons" hidden></button>
+      <button data-tab="picture" hidden></button>
     </nav>
     <span id="progress"></span>
   </header>
@@ -29,7 +29,7 @@
     <section id="tab-home" class="tab on"><div id="home"></div></section>
 
     <section id="tab-lessons" class="tab">
-      <aside id="list"></aside>
+      <div id="list" hidden></div>
       <article id="lesson"></article>
     </section>
 
@@ -43,6 +43,8 @@
 
     <!-- SOUND LAB -->
     <section id="tab-sound" class="tab">
+      <h2>Labs</h2>
+      <div class="switch"><button data-lab="sound" aria-pressed="true">Sound</button><button data-lab="picture" aria-pressed="false">Pictures</button></div>
       <div class="panel">
         <h2>Text to speech</h2>
         <p class="muted">Type anything and hear it spoken. Uses your browser's built-in voices, so it works offline and needs no account.</p>
@@ -83,6 +85,8 @@
 
     <!-- PICTURE LAB -->
     <section id="tab-picture" class="tab">
+      <h2>Labs</h2>
+      <div class="switch"><button data-lab="sound" aria-pressed="false">Sound</button><button data-lab="picture" aria-pressed="true">Pictures</button></div>
       <div class="panel">
         <h2>Picture lab</h2>
         <p class="muted">Draw with your mouse or finger, make random art, then save your picture as a PNG.</p>
@@ -107,5 +111,6 @@
   <script src="mdrender.js"></script>
   <script src="app.js"></script>
   <script src="features.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

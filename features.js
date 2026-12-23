@@ -29,7 +29,7 @@ const completed = () => LESSONS.filter(lessonComplete).length;
 const gotoTab = name => document.querySelector(`#tabs [data-tab="${name}"]`).click();
 
 updateProgress = function () {
-  $('#progress').textContent = `Level ${level()} · ${S.xp} XP · ${completed()}/${LESSONS.length} lessons`;
+  $('#progress').textContent = `Level ${level()}, ${S.xp} XP`;
 };
 
 /* ---------- quiz cards and spaced review ---------- */
@@ -242,58 +242,77 @@ download = function (blob, name) {
 function renderHome() {
   const n = completed(), pct = Math.round(100 * n / LESSONS.length);
   const next = LESSONS.findIndex(l => !lessonComplete(l));
-  const due = dueCards().length;
+  const due = dueCards().length, days = streak();
+  const title = l => mdEsc(l.title);
   $('#home').innerHTML = `
-    <div class="panel hero">
-      <h2>Software development course</h2>
-      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
-      <p>${n} of ${LESSONS.length} lessons complete (${pct}%)</p>
-      <div class="stats">
-        <div><b>${level()}</b><small>level</small></div><div><b>${S.xp}</b><small>XP</small></div>
-        <div><b>${streak()}</b><small>day streak</small></div><div><b>${due}</b><small>to review</small></div>
-      </div>
+    <div class="next">
+      <p>${next < 0 ? 'All lessons complete' : (n ? 'Your next lesson' : 'Start here')}</p>
+      <h2>${next < 0 ? 'Take the final exam' : mdEsc(LESSONS[next].title.replace(/^\d+\.\s*/, ''))}</h2>
       <div class="row">
-        ${next >= 0 ? `<button id="resume">${n ? 'Continue' : 'Start'}: ${mdEsc(LESSONS[next].title)}</button>` : '<button id="toExam">Take the final exam</button>'}
-        ${due ? '<button id="toReview" class="ghost">Review now</button>' : ''}
+        ${next >= 0 ? `<button id="resume">${n || done.length ? 'Continue learning' : 'Start lesson 1'}</button>` : '<button id="toExam">Start the exam</button>'}
+        ${due ? `<button id="toReview" class="ghost">Review ${due} question${due > 1 ? 's' : ''}</button>` : ''}
       </div>
+      <div class="meter" role="progressbar" aria-label="Course progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+      <p class="tally">${n} of ${LESSONS.length} lessons passed${days ? `, ${days} day${days > 1 ? 's' : ''} in a row` : ''}</p>
     </div>
-    <div class="panel"><h2>Your path</h2>
-      <p class="muted">A lesson turns green when you pass both its practical and its quiz.</p>
-      ${UNITS.map(u => `<h3>${u.name}</h3><div class="path">${u.ids.map(id => {
+    <input id="find" class="find" type="search" placeholder="Search lessons" aria-label="Search lessons">
+    <p id="noFind" class="muted" hidden>No lesson mentions that. Try a shorter word.</p>
+    ${UNITS.map(u => {
+      const passed = u.ids.filter(id => lessonComplete(LESSONS.find(l => l.id === id))).length;
+      return `<h3 class="unit">${u.name.replace(/^Unit \d+: /, '')}<small>${passed} of ${u.ids.length}</small></h3><ol class="graph">${u.ids.map(id => {
         const i = LESSONS.findIndex(l => l.id === id), l = LESSONS[i];
         const cls = lessonComplete(l) ? 'full' : (done.includes(id) || S.quiz[id] ? 'part' : '');
-        return `<button class="node ${cls}" data-lesson="${i}">${mdEsc(l.title)}</button>`;
-      }).join('')}</div>`).join('')}
-      <h3>Unit 3: Build real apps</h3>
-      <p>Follow the step-by-step guides for Android Studio and Visual Studio.</p>
-      <button id="toBuild" class="ghost">Open the guides</button>
-    </div>
-    <div class="panel"><h2>Final exam and certificate</h2>
-      <p>${EXAM_SIZE} random questions from the whole course. Pass mark ${PASS_EXAM}%.${S.exam ? ` Your best score: <strong>${S.exam.best}%</strong>.` : ''}</p>
-      <div class="row"><button id="startExam">Start the exam</button></div>
-      <div id="certificate"></div>
-      <div id="exam"></div>
-    </div>
-    <div class="panel"><h2>Back up my progress</h2>
-      <p class="muted">Progress is stored only on this device. Save the backup text somewhere safe before you uninstall or change phones.</p>
-      <div class="row"><button id="backup" class="ghost">Make backup</button><button id="restore" class="ghost">Restore from text</button></div>
-      <textarea id="backupText" rows="3" placeholder="Backup text"></textarea>
-      <p id="backupMsg" class="muted"></p>
+        return `<li><button class="${cls}${i === next ? ' now' : ''}" data-lesson="${i}">${title(l)}</button></li>`;
+      }).join('')}</ol>`;
+    }).join('')}
+    <div class="more">
+      <details id="examBox"><summary>Final exam and certificate</summary>
+        <p>${EXAM_SIZE} questions from the whole course. Pass mark ${PASS_EXAM}%.${S.exam ? ` Your best score is <strong>${S.exam.best}%</strong>.` : ''}</p>
+        <div class="row"><button id="startExam">Start the exam</button></div>
+        <div id="certificate"></div>
+        <div id="exam"></div>
+      </details>
+      <details><summary>Back up my progress</summary>
+        <p class="muted">Progress is stored only on this device. Save the backup text before you uninstall or change phones.</p>
+        <div class="row"><button id="backup" class="ghost">Make backup</button><button id="restore" class="ghost">Restore from text</button></div>
+        <textarea id="backupText" rows="3" aria-label="Backup text"></textarea>
+        <p id="backupMsg" class="muted"></p>
+      </details>
+      <details><summary>Where to earn a recognised certificate</summary>
+        <p>The certificate here is your own study record. For one issued by an organisation, try <a href="https://www.freecodecamp.org" target="_blank" rel="noopener">freeCodeCamp</a> or <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50x from Harvard</a>.</p>
+      </details>
     </div>`;
   const open = i => { gotoTab('lessons'); renderLesson(i); window.scrollTo(0, 0); };
   if ($('#resume')) $('#resume').onclick = () => open(next);
   if ($('#toExam')) $('#toExam').onclick = () => startExam();
   if ($('#toReview')) $('#toReview').onclick = () => gotoTab('review');
   $('#home').querySelectorAll('[data-lesson]').forEach(b => { b.onclick = () => open(+b.dataset.lesson); });
-  $('#toBuild').onclick = () => gotoTab('build');
   $('#startExam').onclick = () => startExam();
   $('#backup').onclick = makeBackup;
   $('#restore').onclick = restoreBackup;
   if (S.exam && S.exam.best >= PASS_EXAM) renderCertificate();
+  $('#find').oninput = e => findLessons(e.target.value.trim().toLowerCase());
+}
+
+function findLessons(q) {
+  let any = false;
+  $('#home').querySelectorAll('ol.graph').forEach(ol => {
+    let shown = 0;
+    ol.querySelectorAll('[data-lesson]').forEach(b => {
+      const l = LESSONS[+b.dataset.lesson];
+      const hit = (l.title + ' ' + l.text.join(' ')).toLowerCase().includes(q);
+      b.parentElement.hidden = !hit;
+      if (hit) shown++;
+    });
+    ol.hidden = ol.previousElementSibling.hidden = !shown;
+    if (shown) any = true;
+  });
+  $('#noFind').hidden = any;
 }
 
 /* ---------- final exam ---------- */
 function startExam() {
+  $('#examBox').open = true;
   const picks = shuffle(allQuestions()).slice(0, EXAM_SIZE);
   const answers = new Array(picks.length).fill(null);
   const host = $('#exam');
@@ -313,6 +332,7 @@ function startExam() {
     if (!S.exam || score > S.exam.best) S.exam = { best: score, date: dayString() };
     if (score >= PASS_EXAM && !passedBefore) addXp(200); else active();
     renderHome();
+    $('#examBox').open = true;
     $('#exam').innerHTML = `<div class="result ${score >= PASS_EXAM ? 'ok' : 'bad'}">You scored ${score}%. ${score >= PASS_EXAM ? 'You passed!' : 'Use Review to practise the ones you missed, then try again.'}</div>`;
   };
   host.scrollIntoView({ behavior: 'smooth' });
